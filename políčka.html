@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prázdne rozloženie stránky</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: clamp(12px, 3vw, 32px);
+            background: #f5f1eb;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header-area {
+            min-height: clamp(80px, 12vw, 130px);
+            background: #3d5a50;
+        }
+
+        .nav-area {
+            min-height: 44px;
+            margin-top: 12px;
+            background: #a7c4bc;
+        }
+
+        .hero-area {
+            min-height: clamp(160px, 24vw, 260px);
+            margin-top: 20px;
+            background: #e5c9a8;
+        }
+
+        .content-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .main-area {
+            min-height: 340px;
+            background: white;
+        }
+
+        .sidebar {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+            min-height: 340px;
+        }
+
+        .sidebar-area:first-child {
+            background: #dce8df;
+        }
+
+        .sidebar-area:last-child {
+            background: #d98c72;
+        }
+
+        .footer-area {
+            min-height: 80px;
+            margin-top: 20px;
+            background: #3d5a50;
+        }
+
+        .placeholder {
+            border-radius: 8px;
+        }
+
+        @media (max-width: 650px) {
+            .content-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .main-area {
+                min-height: 260px;
+            }
+
+            .sidebar {
+                min-height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="placeholder header-area" aria-label="Hlavička"></header>
+        <nav class="placeholder nav-area" aria-label="Navigácia"></nav>
+        <section class="placeholder hero-area" aria-label="Hlavný banner"></section>
+
+        <main class="content-layout">
+            <section class="placeholder main-area" aria-label="Hlavný obsah"></section>
+            <aside class="sidebar" aria-label="Bočný panel">
+                <section class="placeholder sidebar-area" aria-label="Bočný obsah"></section>
+                <section class="placeholder sidebar-area" aria-label="Ďalší bočný obsah"></section>
+            </aside>
+        </main>
+
+        <footer class="placeholder footer-area" aria-label="Päta stránky"></footer>
+    </div>
+</body>
+</html>
